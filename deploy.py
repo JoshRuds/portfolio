@@ -1,17 +1,18 @@
-import shutil as sh
 import os
+import shutil as sh
 
-SRC_PATH = "src"
-DEST_PATH = "dest"
-BLOGS = False
+from scripts import constants, content
 
 print("Deploying Portfolio")
 
-print("Deleting dest/")
-if os.path.exists("dest"): os.rmdir("dest")
+print("Deleting", constants.DEST_PATH)
+if os.path.exists(constants.DEST_PATH):
+    sh.rmtree(constants.DEST_PATH)
 
-print("Creating dest/")
-os.mkdir("dest")
+print("Copying Plain", constants.SRC_PATH, "To", constants.DEST_PATH)
+sh.copytree(constants.SRC_PATH, constants.DEST_PATH)
 
-print("Copying Plain src/")
-sh.copyfile("src/index.html", "dest/index.html")
+if constants.CONTENT:
+    content.render()
+
+print("Finished Deploying Portfolio")
