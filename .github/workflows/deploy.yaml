@@ -16,7 +16,7 @@ jobs:
           python-version: '3.14'
 
       - name: Build
-        run: python deploy.py
+        run: pip install -r requirements.txt && python deploy.py
         
       - name: Deploy
         uses: cloudflare/wrangler-action@v4
