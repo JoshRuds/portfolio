@@ -23,5 +23,5 @@ jobs:
         with:
           apiToken: ${{ secrets.CF_API }}
           accountId: ${{ secrets.CF_ACC }}
-          command: pages deploy dest --project-name=YOUR_PROJECT_NAME
+          command: pages deploy dest --project-name=static-files
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
