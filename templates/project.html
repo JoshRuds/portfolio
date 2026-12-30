@@ -5,4 +5,15 @@
     {% include "seo.html" %}
 </head>
 
+<body>
+    <h1 class="project-card-title">{{ title }}</h1>
+    <h4 class="project-card-description"><i>{{ description }}</i></h4>
+
+
+    {% for tag in tags.split(',') %}<p class="tag">{{ tag | title }}</p>{% endfor %}
+
+    {{ content }}
+    {% include "footer.html" %}
+</body>
+
 </html>

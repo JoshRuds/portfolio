@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    {% set title = "Projects" %}
+    {% include "seo.html" %}
+</head>
+
+<body>
+    <h1>Projects</h1>
+
+    {% for project in projects %}
+    <div class="project-card">
+        <h2 class="project-card-title">{{ project.title }}</h2>
+        <h5 class="project-card-description"><i>{{ project.description }}</i></h5> {% for tag in project.tags.split(',')
+        %}<p class="tag">{{ tag | title }}</p>{% endfor %}
+    </div>
+    {% endfor %}
+
+    {% include "footer.html" %}
+</body>
+
+</html>

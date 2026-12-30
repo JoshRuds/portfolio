@@ -39,38 +39,77 @@ def get_metadata(file_name: str) -> tuple[str, dict[str, str]]:
     return raw_title, result
 
 
-def render_with_template(
-    file_name: str, template: jinja.Template, folder: constants.Path
-):
-    raw_title, meta = get_metadata(file_name)
-    rendered = template.render(meta)
+def render_project(fn: str, projects) -> str:
+    raw_title, meta = get_metadata(fn)
 
-    path = folder / raw_title / "index.html"
+    projects.append(
+        {
+            "title": meta["title"],
+            "description": meta["description"],
+            "tags": meta["tags"],
+        }
+    )
+
+    rendered = project_template.render(meta)
+
+    path = constants.DEST_PROJECTS_PATH / raw_title / "index.html"
 
     path.parent.mkdir(parents=True)
 
     with open(path, "w") as f:
         f.write(rendered)
 
+    return "projects/" + raw_title
 
-def render():
+
+def render_blog(fn: str, blogs) -> str:
+    raw_title, meta = get_metadata(fn)
+
+    blogs.append(
+        {
+            "title": meta["title"],
+            "description": meta["description"],
+            "tags": meta["tags"],
+        }
+    )
+
+    rendered = blog_template.render(meta)
+
+    path = constants.DEST_BLOGS_PATH / raw_title / "index.html"
+
+    path.parent.mkdir(parents=True)
+
+    with open(path, "w") as f:
+        f.write(rendered)
+
+    return "blogs/" + raw_title
+
+
+def render(env: jinja.Environment) -> list[str]:
     print("Rendering Content")
 
-    loader = jinja.FileSystemLoader("templates")
-
-    env = jinja.Environment(loader=loader)
-
+    global blog_template
+    global project_template
     blog_template = env.get_template("blog.html")
     project_template = env.get_template("project.html")
+
+    res = []
+    projects = []
+    blogs = []
 
     for fn in os.listdir(constants.CONTENT_PATH):
         if fn.endswith(constants.BLOGS_SUFFIX):
             print(f"Rendering blog `{fn}`")
-            render_with_template(fn, blog_template, constants.DEST_BLOGS_PATH)
+            res.append(render_blog(fn, blogs))
         elif fn.endswith(constants.PROJECT_SUFFIX):
             print(f"Rendering project `{fn}`")
-            render_with_template(fn, project_template, constants.DEST_PROJECTS_PATH)
+            res.append(render_project(fn, projects))
         else:
             print(f"Skipping `{fn}`")
 
     print("Finished Content Rendering")
+
+    env.globals["projects"] = projects
+    env.globals["blogs"] = blogs
+
+    return res

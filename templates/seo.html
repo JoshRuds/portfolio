@@ -1,1 +1,41 @@
-<title>{{ title }}</title>
+{% set tagline = "A Software Developer intrested in writing clean code and continuously learning." %}
+{% set meta_title = "Josh Ruddick - Software Developer" %}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{% if title == "_" %}Josh Ruddick{% else %}{{ title }} | Josh Ruddick{% endif %}</title>
+
+<meta name="description" content="{{ description }}">
+
+<!--<link rel="canonical" href="https://joshruddick.uk">-->
+
+<meta name="robots" content="index, follow">
+
+<meta property="og:title" content="{{ meta_title }}">
+<meta property="og:description" content="{{ tagline }}">
+<meta property="og:url" content="https://joshruddick.uk">
+<meta property="og:image" content="https://joshruddick.uk/favicon.svg">
+<meta property="og:type" content="website">
+
+<meta name="twitter:card" content="https://joshruddick.uk/favicon.svg">
+<meta name="twitter:title" content="{{ meta_title }}">
+<meta name="twitter:description" content="{{ tagline }}">
+<meta name="twitter:image" content="https://joshruddick.uk/favicon.svg">
+
+<link rel="icon" href="/favicon.ico">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Josh Ruddick",
+  "url": "https://joshruddick.uk",
+  "jobTitle": "Software Developer",
+  "description": "{{ tagline }}",
+  "sameAs": [
+    "https://github.com/JoshRuds",
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="/styles.css">

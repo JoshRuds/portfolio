@@ -1,2 +1,5 @@
 jinja2
 markdown
+pillow
+reportlab
+svglib
