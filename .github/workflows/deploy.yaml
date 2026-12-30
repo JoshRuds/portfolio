@@ -23,5 +23,5 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           # accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dest --project-name=static-files
+          command: deploy --name=static-files --assets=./dest --compatibility-date=2026-12-30
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}
